@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://blglo13unr67i"]
+
+[sub_resource type="GDScript" id="GDScript_g6kag"]
+script/source = "extends CanvasLayer
+@onready var colorRect = $color
+@export var speed = 2.5
+var alphaChange = 0.0
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	colorRect.visible = true
+
+func _process(delta: float) -> void:
+	colorRect.color = Color(0,0,0,1 - alphaChange)
+	alphaChange += speed * delta
+	if(alphaChange >= 1):
+		queue_free()
+"
+
+[node name="FadeIn" type="CanvasLayer" unique_id=116203602]
+script = SubResource("GDScript_g6kag")
+
+[node name="color" type="ColorRect" parent="." unique_id=363794392]
+visible = false
+z_index = 100
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)

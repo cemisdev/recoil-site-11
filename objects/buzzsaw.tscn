@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bdfq0ehyol5aa"]
+
+[ext_resource type="Texture2D" uid="uid://c8nhjdew211bm" path="res://sprites/buzzsaw.png" id="1_k6ufv"]
+[ext_resource type="AudioStream" uid="uid://ui4exbw10ctr" path="res://sfx/buzzsaw.wav" id="1_wtkha"]
+
+[sub_resource type="GDScript" id="GDScript_sdtv8"]
+resource_name = "buzzsaw"
+script/source = "extends AnimatableBody2D
+@onready var sprite : Node2D = $sprite
+@export var speed : float = 360 * 1
+func _process(delta: float) -> void:
+	sprite.rotate(-deg_to_rad(speed) * delta)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wxgbv"]
+radius = 225.0
+
+[node name="Buzzsaw" type="AnimatableBody2D" unique_id=1404103948]
+collision_layer = 16
+collision_mask = 16
+script = SubResource("GDScript_sdtv8")
+
+[node name="Buzzsaw" type="AudioStreamPlayer2D" parent="." unique_id=1084985571]
+stream = ExtResource("1_wtkha")
+pitch_scale = 0.6
+autoplay = true
+attenuation = 3.0314333
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=360029575]
+texture = ExtResource("1_k6ufv")
+
+[node name="collider" type="CollisionShape2D" parent="." unique_id=1718349943]
+shape = SubResource("CircleShape2D_wxgbv")

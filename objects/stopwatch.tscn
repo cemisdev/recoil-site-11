@@ -1,0 +1,437 @@
+[gd_scene format=3 uid="uid://h33rj54m5ckb"]
+
+[ext_resource type="FontFile" uid="uid://bsv3lsu6qu6oi" path="res://sprites/ui/mainframe/mainframe-spore.ttf" id="1_jewno"]
+[ext_resource type="Texture2D" uid="uid://bvdltf2pxxdoq" path="res://sprites/ui/thermometer.png" id="2_d012r"]
+[ext_resource type="Script" uid="uid://b03o80grfbbyj" path="res://scripts/thermometer.gd" id="3_2gjqb"]
+[ext_resource type="Texture2D" uid="uid://b6jn6frglgun5" path="res://sprites/ui/thermometerArrow.png" id="3_fvmy7"]
+[ext_resource type="StyleBox" uid="uid://drmeyjkru3eed" path="res://sprites/ui/butonStyleBox.tres" id="5_u37eo"]
+[ext_resource type="Texture2D" uid="uid://cji2hw7p1dcgx" path="res://sprites/ui/button1-press.png" id="6_svvci"]
+[ext_resource type="Texture2D" uid="uid://cmaeqglyp73e2" path="res://sprites/ui/button1-hover.png" id="7_r3c3c"]
+[ext_resource type="Script" uid="uid://c3q40r7n3wn3b" path="res://scripts/sceneButton.gd" id="8_f34x7"]
+
+[sub_resource type="GDScript" id="GDScript_8tcdq"]
+script/source = "extends Label
+
+var time = 0.0
+var active = false
+func _ready() -> void:
+	visible = false
+	gameState.sceneChanged.connect(onSceneChanged)
+
+func _process(delta: float) -> void:
+	if active:
+		text = \"time: \" + var_to_str(roundf(time * 100.0)/100.0)
+		time += delta
+	
+func onSceneChanged() -> void:
+	if get_tree().current_scene.name == \"1\":
+		time = 0.0
+		gameState.deaths = 0
+		visible = true
+		active = true
+	if get_tree().current_scene as Control:
+		visible = false
+		active = false
+"
+
+[sub_resource type="Animation" id="Animation_d012r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("control/thermometer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(704, -323)]
+}
+
+[sub_resource type="Animation" id="Animation_fvmy7"]
+resource_name = "thermometerShow"
+length = 3.0
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("control/thermometer:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(704, -303), Vector2(704, 27), Vector2(704, 27), Vector2(704, -303)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5kpoa"]
+_data = {
+&"RESET": SubResource("Animation_d012r"),
+&"thermometerShow": SubResource("Animation_fvmy7")
+}
+
+[sub_resource type="Theme" id="Theme_154lm"]
+default_font = ExtResource("1_jewno")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k4gw0"]
+texture = ExtResource("6_svvci")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_76jri"]
+texture = ExtResource("7_r3c3c")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[node name="ui" type="CanvasLayer" unique_id=70829762]
+
+[node name="control" type="Control" parent="." unique_id=1616856691]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="label" type="Label" parent="control" unique_id=1502106591]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 19.0
+offset_right = 185.0
+offset_bottom = 91.0
+theme_override_colors/font_color = Color(0.84705883, 0.5568628, 0.30980393, 1)
+theme_override_colors/font_outline_color = Color(0.5882353, 0.25490198, 0.23921569, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "Time: "
+script = SubResource("GDScript_8tcdq")
+
+[node name="thermometer" type="TextureRect" parent="control" unique_id=673393277]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -256.0
+offset_top = -323.0
+offset_right = 256.0
+offset_bottom = 189.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0)
+mouse_filter = 2
+texture = ExtResource("2_d012r")
+script = ExtResource("3_2gjqb")
+
+[node name="animation" type="AnimationPlayer" parent="control/thermometer" unique_id=886339578]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_5kpoa")
+
+[node name="arrow" type="TextureRect" parent="control/thermometer" unique_id=1643817867]
+layout_mode = 0
+offset_right = 512.0
+offset_bottom = 512.0
+rotation = 3.2288592
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_fvmy7")
+
+[node name="1" type="Label" parent="control/thermometer" unique_id=406789556]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -372.0
+offset_top = 176.0
+offset_right = -208.0
+offset_bottom = 248.00015
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.31764707, 0.5529412, 0.6392157, 1)
+theme_override_colors/font_outline_color = Color(0.27058825, 0.40392157, 0.5411765, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "1"
+horizontal_alignment = 1
+
+[node name="2" type="Label" parent="control/thermometer" unique_id=1418058374]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -366.0
+offset_top = 268.0
+offset_right = -202.0
+offset_bottom = 340.00015
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.31764707, 0.5529412, 0.6392157, 1)
+theme_override_colors/font_outline_color = Color(0.27058825, 0.40392157, 0.5411765, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+
+[node name="3" type="Label" parent="control/thermometer" unique_id=1915309216]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -334.0
+offset_top = 364.0
+offset_right = -170.0
+offset_bottom = 436.00015
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.31764707, 0.5529412, 0.6392157, 1)
+theme_override_colors/font_outline_color = Color(0.27058825, 0.40392157, 0.5411765, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "3"
+horizontal_alignment = 1
+
+[node name="4" type="Label" parent="control/thermometer" unique_id=1595590678]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -276.0
+offset_top = 438.0
+offset_right = -112.0
+offset_bottom = 510.00015
+grow_horizontal = 2
+scale = Vector2(1.1, 1.1)
+theme_override_colors/font_color = Color(0.31496727, 0.68630373, 0.72097087, 1)
+theme_override_colors/font_outline_color = Color(0.16756254, 0.35663697, 0.4421267, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "4"
+horizontal_alignment = 1
+
+[node name="5" type="Label" parent="control/thermometer" unique_id=1902087397]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -194.0
+offset_top = 490.0
+offset_right = -30.0
+offset_bottom = 562.0001
+grow_horizontal = 2
+scale = Vector2(1.2, 1.2)
+theme_override_colors/font_color = Color(0.3514864, 0.71044844, 0.67251706, 1)
+theme_override_colors/font_outline_color = Color(0.17013876, 0.3415431, 0.36320853, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "5"
+horizontal_alignment = 1
+
+[node name="6" type="Label" parent="control/thermometer" unique_id=1696382169]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -92.0
+offset_top = 506.0
+offset_right = 72.0
+offset_bottom = 578.0001
+grow_horizontal = 2
+scale = Vector2(1.3, 1.3)
+theme_override_colors/font_color = Color(0.8357746, 0.84705883, 0.3098039, 1)
+theme_override_colors/font_outline_color = Color(0.3587161, 0.38425332, 0.121369325, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "6"
+horizontal_alignment = 1
+
+[node name="7" type="Label" parent="control/thermometer" unique_id=1949494606]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 8.0
+offset_top = 480.0
+offset_right = 172.0
+offset_bottom = 552.0001
+grow_horizontal = 2
+scale = Vector2(1.35, 1.35)
+theme_override_colors/font_color = Color(0.84705883, 0.5568628, 0.30980393, 1)
+theme_override_colors/font_outline_color = Color(0.5882353, 0.25490198, 0.23921569, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "7"
+horizontal_alignment = 1
+
+[node name="8" type="Label" parent="control/thermometer" unique_id=662360489]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 86.0
+offset_top = 434.00003
+offset_right = 250.0
+offset_bottom = 506.00015
+grow_horizontal = 2
+scale = Vector2(1.4, 1.4)
+theme_override_colors/font_color = Color(0.84705883, 0.5568628, 0.30980393, 1)
+theme_override_colors/font_outline_color = Color(0.5882353, 0.25490198, 0.23921569, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "8"
+horizontal_alignment = 1
+
+[node name="9" type="Label" parent="control/thermometer" unique_id=1780374788]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 146.0
+offset_top = 348.00003
+offset_right = 310.0
+offset_bottom = 420.00015
+grow_horizontal = 2
+scale = Vector2(1.45, 1.45)
+theme_override_colors/font_color = Color(0.84705883, 0.44305682, 0.3098039, 1)
+theme_override_colors/font_outline_color = Color(0.5882354, 0.2392157, 0.25496757, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "9"
+horizontal_alignment = 1
+
+[node name="10" type="Label" parent="control/thermometer" unique_id=1767016537]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 190.0
+offset_top = 254.0
+offset_right = 354.0
+offset_bottom = 326.00012
+grow_horizontal = 2
+scale = Vector2(1.5, 1.5)
+theme_override_colors/font_color = Color(0.699926, 0.24168254, 0.1952997, 1)
+theme_override_colors/font_outline_color = Color(0.4158206, 0.124776915, 0.13785754, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "10"
+horizontal_alignment = 1
+
+[node name="11" type="Label" parent="control/thermometer" unique_id=217320399]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 198.0
+offset_top = 136.0
+offset_right = 362.0
+offset_bottom = 208.00012
+grow_horizontal = 2
+scale = Vector2(1.6, 1.6)
+theme_override_colors/font_color = Color(0.45882353, 0.16862746, 0.22352941, 1)
+theme_override_colors/font_outline_color = Color(0.32941177, 0.14117648, 0.20392157, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "! 11"
+horizontal_alignment = 1
+
+[node name="label" type="Label" parent="control/thermometer" unique_id=20107494]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -265.5
+offset_top = 45.515
+offset_right = 265.5
+offset_bottom = 192.515
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.3019608, 0.2509804, 0.31764707, 1)
+theme_override_colors/font_outline_color = Color(0.21960784, 0.13333334, 0.1764706, 1)
+theme_override_constants/outline_size = 32
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 64
+text = "Core 
+Temp."
+horizontal_alignment = 1
+
+[node name="paused" type="ColorRect" parent="control" unique_id=2047539651]
+process_mode = 3
+visible = false
+z_index = -3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0673722, 0.06064201, 0.1422376, 0.708)
+
+[node name="Label" type="Label" parent="control/paused" unique_id=203112838]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 153.0
+offset_right = 629.0
+offset_bottom = 297.0
+theme_override_fonts/font = ExtResource("1_jewno")
+theme_override_font_sizes/font_size = 128
+text = "Paused..."
+
+[node name="continue" type="Button" parent="control/paused" unique_id=1665354607]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -512.0
+offset_top = -430.00012
+offset_right = 512.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.4, 0.4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 1
+theme = SubResource("Theme_154lm")
+theme_override_font_sizes/font_size = 154
+theme_override_styles/normal = ExtResource("5_u37eo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k4gw0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_76jri")
+text = "exit*"
+script = ExtResource("8_f34x7")
+goto = "res://levels/title.tscn"
+
+[node name="warning" type="Label" parent="control/paused/continue" unique_id=1197769416]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -985.5
+offset_top = -0.46411133
+offset_right = 985.5
+offset_bottom = 220.53601
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.84705883, 0.5568628, 0.30980393, 1)
+theme_override_colors/font_outline_color = Color(0.5882353, 0.25490198, 0.23921569, 1)
+theme_override_constants/outline_size = 32
+theme_override_font_sizes/font_size = 96
+text = "*warning: you will go back
+the whole way!"
+horizontal_alignment = 1
+vertical_alignment = 1

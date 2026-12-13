@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cnsg514orcbjq"]
+
+[ext_resource type="Script" uid="uid://ce3ie1s1qhdst" path="res://scripts/leverBlock.gd" id="1_400pg"]
+[ext_resource type="Texture2D" uid="uid://djnwwx4uie8hr" path="res://sprites/leverBlock.png" id="1_xs166"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxgbv"]
+size = Vector2(512, 512)
+
+[node name="leverBlock" type="StaticBody2D" unique_id=1108709120]
+z_index = 10
+collision_layer = 2
+script = ExtResource("1_400pg")
+
+[node name="collider" type="CollisionShape2D" parent="." unique_id=177677689]
+position = Vector2(256, 256)
+shape = SubResource("RectangleShape2D_wxgbv")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1958896069]
+texture = ExtResource("1_xs166")
+centered = false

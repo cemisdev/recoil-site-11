@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dmqckiqfdmsv"]
+
+[ext_resource type="AudioStream" uid="uid://dp5t480jfqxl1" path="res://music/waterflame-flamesOfTheSea.mp3" id="1_gedsf"]
+
+[sub_resource type="GDScript" id="GDScript_pr3u7"]
+resource_name = "musicPlayer"
+script/source = "extends AudioStreamPlayer
+func _ready() -> void:
+	gameState.sceneChanged.connect(onSceneChanged)
+	var sceneMusic : AudioStreamPlayer = get_tree().current_scene.get_node(\"music\")
+	if !sceneMusic: return
+	if stream != sceneMusic.stream:
+		stream = sceneMusic.stream
+		if sceneMusic.stream:
+			stream.loop = sceneMusic.stream.loop
+			volume_db = sceneMusic.volume_db
+		play()
+	sceneMusic.queue_free()
+
+func onSceneChanged() -> void:
+	var sceneMusic : AudioStreamPlayer = get_tree().current_scene.get_node(\"music\")
+	if !sceneMusic: return
+	if stream != sceneMusic.stream:
+		stream = sceneMusic.stream
+		if sceneMusic.stream:
+			stream.loop = sceneMusic.stream.loop
+		volume_db = sceneMusic.volume_db
+		play()
+	sceneMusic.queue_free()
+"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" unique_id=699791577]
+process_mode = 3
+stream = ExtResource("1_gedsf")
+autoplay = true
+parameters/looping = true
+script = SubResource("GDScript_pr3u7")

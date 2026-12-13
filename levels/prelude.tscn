@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cm5jr2ee7vgl0"]
+
+[sub_resource type="GDScript" id="GDScript_kdkq2"]
+resource_name = "prelude"
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	await get_tree().create_timer(3.0).timeout
+	gameState.changeScene(\"res://levels/1.tscn\")
+"
+
+[sub_resource type="Animation" id="Animation_f7wok"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_l7oji"]
+resource_name = "ready"
+length = 2.0
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1jnkt"]
+_data = {
+&"RESET": SubResource("Animation_f7wok"),
+&"ready": SubResource("Animation_l7oji")
+}
+
+[node name="Prelude" type="Control" unique_id=1552988021]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_kdkq2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1563104257]
+layout_mode = 0
+offset_left = -49.0
+offset_right = 2025.0
+offset_bottom = 1128.0
+color = Color(0.09488666, 0.09337146, 0.09381806, 1)
+
+[node name="ready" type="Label" parent="." unique_id=1594211253]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 20.0
+offset_right = 1508.0
+offset_bottom = 369.0
+theme_override_colors/font_color = Color(0.48812488, 0.5172169, 0.6578363, 1)
+theme_override_colors/font_outline_color = Color(0.2206627, 0.23565161, 0.31059635, 1)
+theme_override_constants/outline_size = 32
+theme_override_font_sizes/font_size = 128
+text = "Get ready..."
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ready" unique_id=1820346198]
+libraries/ = SubResource("AnimationLibrary_1jnkt")
+autoplay = &"ready"
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=893199626]

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c081324nedr0m"]
+
+[ext_resource type="AudioStream" uid="uid://dt3lsym7rv0g7" path="res://sfx/crankFinish.wav" id="1_2vy2n"]
+[ext_resource type="Texture2D" uid="uid://c5jo03c6xyh83" path="res://sprites/lever.png" id="1_pq13o"]
+[ext_resource type="AudioStream" uid="uid://dr7ijunqalamq" path="res://sfx/crank.wav" id="2_i2up7"]
+[ext_resource type="Script" uid="uid://l2vhxv11oa8i" path="res://scripts/lever.gd" id="2_sce7f"]
+[ext_resource type="Texture2D" uid="uid://b2wf1t3c22404" path="res://sprites/leverBase.png" id="2_vjp3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxgbv"]
+size = Vector2(353.5534, 275.77072)
+
+[node name="lever" type="Node2D" unique_id=1822684925]
+z_index = -15
+
+[node name="crankFinish" type="AudioStreamPlayer2D" parent="." unique_id=1305148733]
+rotation = -0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+stream = ExtResource("1_2vy2n")
+pitch_scale = 1.55
+
+[node name="lever" type="Area2D" parent="." unique_id=1731888199]
+rotation = -0.7853982
+script = ExtResource("2_sce7f")
+
+[node name="collider" type="CollisionShape2D" parent="lever" unique_id=1549397936]
+position = Vector2(383.95898, 0.00047302246)
+shape = SubResource("RectangleShape2D_wxgbv")
+
+[node name="sprite" type="Sprite2D" parent="lever" unique_id=1105622322]
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("1_pq13o")
+offset = Vector2(256, 0)
+
+[node name="crank" type="AudioStreamPlayer2D" parent="lever" unique_id=417810110]
+stream = ExtResource("2_i2up7")
+pitch_scale = 1.55
+
+[node name="base" type="Sprite2D" parent="." unique_id=1830894138]
+texture = ExtResource("2_vjp3j")
+offset = Vector2(0, -256)
+
+[connection signal="mouse_entered" from="lever" to="lever" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="lever" to="lever" method="_on_mouse_exited"]

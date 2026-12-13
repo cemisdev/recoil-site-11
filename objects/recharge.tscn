@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c4h4pw0c6hwls"]
+
+[ext_resource type="Script" uid="uid://cxsjuqk4ln3tg" path="res://scripts/recharge.gd" id="1_8ulne"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wsn2r"]
+radius = 128.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_sdtv8"]
+radius = 128.0
+height = 256.0
+
+[node name="recharge" type="Area2D" unique_id=649047915]
+modulate = Color(0.89459085, 0.6112399, 0.38610923, 1)
+script = ExtResource("1_8ulne")
+
+[node name="collider" type="CollisionShape2D" parent="." unique_id=783659252]
+shape = SubResource("CircleShape2D_wsn2r")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=292112653]
+mesh = SubResource("SphereMesh_sdtv8")

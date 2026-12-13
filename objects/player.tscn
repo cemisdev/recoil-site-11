@@ -1,0 +1,350 @@
+[gd_scene format=3 uid="uid://cfd53387wyvv6"]
+
+[ext_resource type="Script" uid="uid://by8x7miqqh03i" path="res://scripts/playerScript.gd" id="1_3vyb7"]
+[ext_resource type="AudioStream" uid="uid://1jmtyjddulya" path="res://sfx/wind.wav" id="2_4vq5b"]
+[ext_resource type="Script" uid="uid://d261y5r1uajb7" path="res://scripts/gunScript.gd" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://c4e464mw2lkdf" path="res://sprites/player/deadHead.png" id="2_i8sra"]
+[ext_resource type="Texture2D" uid="uid://c2f227of8yqmm" path="res://sprites/player/playerDefault.png" id="2_i825w"]
+[ext_resource type="Texture2D" uid="uid://dwl48iiubl3hx" path="res://sprites/player/playerWalk.png" id="3_3rfka"]
+[ext_resource type="Texture2D" uid="uid://bdwsabt6hal2m" path="res://sprites/player/playerJump.png" id="3_i8sra"]
+[ext_resource type="PackedScene" uid="uid://cr7p2163c1oe4" path="res://objects/bullet.tscn" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://b6qly2w13q2n5" path="res://sfx/explosion.wav" id="4_3nfmf"]
+[ext_resource type="Texture2D" uid="uid://bn7mrv4klqwhl" path="res://sprites/player/playerGun.png" id="4_f46kd"]
+[ext_resource type="Texture2D" uid="uid://cqoavoeaumy48" path="res://sprites/particles/p-circle.png" id="4_vqq2l"]
+[ext_resource type="Texture2D" uid="uid://c0svffsjlx3ma" path="res://sprites/particles/p-square.png" id="5_r673r"]
+[ext_resource type="Texture2D" uid="uid://cr2us0tq10ktx" path="res://sprites/player/playerHead.png" id="6_3rerk"]
+[ext_resource type="AudioStream" uid="uid://bw41ujvfx11dv" path="res://sfx/impact.wav" id="14_r673r"]
+
+[sub_resource type="GDScript" id="GDScript_wxgbv"]
+resource_name = "playerAnimation"
+script/source = "extends Node
+@onready var playerScript : PlayerScript = $\"..\"
+@onready var body : AnimatedSprite2D = $\"../body/sprite\"
+@onready var head : Sprite2D = $\"../body/head\"
+
+var justJumped := false
+#animation states
+func lookDirection() -> float:
+	var mousePos = playerScript.get_global_mouse_position()
+	var lookDirection = mousePos.x - playerScript.global_position.x 
+	return lookDirection
+func walking() -> bool:
+	return abs(playerScript.velocity.x) > 0
+func jumping() -> bool:
+	return !playerScript.grounded() or playerScript.fastOnSlope()
+func _process(delta: float) -> void:
+	# in order of priority
+	if jumping():
+		if body.animation == \"jump\": return
+		body.play(\"jump\")
+	elif walking():
+		if sign(lookDirection()) == sign(playerScript.velocity.x):
+			body.play(\"walk\")
+		else: body.play_backwards(\"walk\")
+	else:
+		body.play(\"default\")
+"
+
+[sub_resource type="GDScript" id="GDScript_3rfka"]
+resource_name = "playerDeath"
+script/source = "extends Area2D
+@onready var deathParticles : Array[Node] = $particles.get_children()
+@onready var explosionSfx : AudioStreamPlayer = $explosion
+#death script
+
+func die() -> void:
+	PlayerScript.player.playerDeath.emit()
+	gameState.deaths += 1
+	if !LeverBlock.leverBlock: 
+		gameState.leversFlipped -= 1
+	for p : CPUParticles2D in deathParticles:
+		p.reparent(get_tree().root)
+		p.emitting = true
+	
+	explosionSfx.reparent(get_tree().root)
+	explosionSfx.play()
+	
+	var cameraTransform = PlayerScript.player.get_node(\"cameraTransform\")
+	if cameraTransform: 
+		cameraTransform.reparent(get_parent())
+	cameraFx.shake()
+	
+	gameState.restart(2.0)
+	PlayerScript.player.queue_free()
+func _on_body_entered(body: Node2D) -> void:
+	die()
+func _physics_process(delta: float) -> void:
+	if global_position.y >= 6000:
+		die()
+"
+
+[sub_resource type="Gradient" id="Gradient_mqnmn"]
+colors = PackedColorArray(0.9372549, 0.75686276, 0.37254903, 1, 0.84705883, 0.5568628, 0.30980393, 1)
+
+[sub_resource type="Gradient" id="Gradient_pi35f"]
+colors = PackedColorArray(0.49019608, 0.45882353, 0.5529412, 1, 0.24233805, 0.21159862, 0.3526861, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyhxw"]
+atlas = ExtResource("3_i8sra")
+region = Rect2(256, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wq66c"]
+atlas = ExtResource("3_i8sra")
+region = Rect2(512, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_183dw"]
+atlas = ExtResource("3_i8sra")
+region = Rect2(0, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nflk0"]
+atlas = ExtResource("3_i8sra")
+region = Rect2(256, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqwil"]
+atlas = ExtResource("3_i8sra")
+region = Rect2(512, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8sra"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(0, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vq5b"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(256, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nfmf"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(512, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42cpl"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(768, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqq2l"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(0, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r673r"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(256, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqnmn"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(512, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5esnd"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(768, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1o2u"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(0, 768, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4hvt"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(256, 768, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sux5"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(512, 768, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqfnf"]
+atlas = ExtResource("3_3rfka")
+region = Rect2(768, 768, 256, 384)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wxgbv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i825w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyhxw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wq66c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_183dw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nflk0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqwil")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8sra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vq5b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nfmf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42cpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqq2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r673r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqnmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5esnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1o2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4hvt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2sux5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqfnf")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 15.0
+}]
+
+[node name="player" type="CharacterBody2D" unique_id=1698952788]
+physics_interpolation_mode = 1
+collision_layer = 32
+collision_mask = 3
+floor_stop_on_slope = false
+floor_constant_speed = true
+floor_snap_length = 48.0
+script = ExtResource("1_3vyb7")
+
+[node name="animationManager" type="Node" parent="." unique_id=1934886724]
+script = SubResource("GDScript_wxgbv")
+
+[node name="collider" type="CollisionPolygon2D" parent="." unique_id=286336212]
+polygon = PackedVector2Array(-32, 128, -64, 0, -32, -128, 32, -128, 64, 0, 32, 128)
+
+[node name="hitbox" type="Area2D" parent="." unique_id=239830341]
+position = Vector2(0, -8)
+collision_layer = 16
+collision_mask = 16
+script = SubResource("GDScript_3rfka")
+
+[node name="collider" type="CollisionPolygon2D" parent="hitbox" unique_id=1610996368]
+position = Vector2(0, 8)
+polygon = PackedVector2Array(-32, 112, -32, 16, -16, -48, -16, -128, 16, -128, 16, -48, 32, 16, 32, 112)
+
+[node name="particles" type="Node2D" parent="hitbox" unique_id=1840369161]
+position = Vector2(0, -88)
+
+[node name="deathParticle2" type="CPUParticles2D" parent="hitbox/particles" unique_id=1737731859]
+z_index = 10
+position = Vector2(0, 88)
+emitting = false
+amount = 24
+texture = ExtResource("4_vqq2l")
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+gravity = Vector2(0, 1792)
+initial_velocity_min = 500.0
+initial_velocity_max = 900.0
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+linear_accel_min = 5.3
+linear_accel_max = 5.3
+scale_amount_min = 0.4
+scale_amount_max = 0.7
+color_initial_ramp = SubResource("Gradient_mqnmn")
+
+[node name="deathParticle3" type="CPUParticles2D" parent="hitbox/particles" unique_id=855897936]
+z_index = 10
+position = Vector2(0, 88)
+emitting = false
+texture = ExtResource("5_r673r")
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, 1792)
+initial_velocity_min = 600.0
+initial_velocity_max = 800.0
+angular_velocity_min = -40.0
+angular_velocity_max = 57.14
+linear_accel_min = 5.3
+linear_accel_max = 5.3
+scale_amount_min = 0.3
+scale_amount_max = 0.6
+color = Color(0.49019608, 0.45882353, 0.5529412, 1)
+color_initial_ramp = SubResource("Gradient_pi35f")
+
+[node name="deathParticle" type="CPUParticles2D" parent="hitbox/particles" unique_id=1532652805]
+z_index = 10
+emitting = false
+amount = 1
+texture = ExtResource("2_i8sra")
+lifetime = 3.0
+one_shot = true
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, 1280)
+initial_velocity_min = 300.0
+initial_velocity_max = 800.0
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+linear_accel_min = 5.3
+linear_accel_max = 5.3
+
+[node name="explosion" type="AudioStreamPlayer" parent="hitbox" unique_id=353892986]
+stream = ExtResource("4_3nfmf")
+volume_db = -8.0
+
+[node name="body" type="Node2D" parent="." unique_id=1942488160]
+
+[node name="sprite" type="AnimatedSprite2D" parent="body" unique_id=596157064]
+sprite_frames = SubResource("SpriteFrames_wxgbv")
+animation = &"jump"
+autoplay = "default"
+offset = Vector2(64, -56)
+
+[node name="head" type="Sprite2D" parent="body" unique_id=516177764]
+position = Vector2(4, -84)
+texture = ExtResource("6_3rerk")
+offset = Vector2(-4, -24)
+
+[node name="gun" type="Node2D" parent="." unique_id=610884962]
+z_index = 1
+position = Vector2(0, -48)
+script = ExtResource("2_g2els")
+bulletScene = ExtResource("3_qhqgy")
+
+[node name="sprite" type="Sprite2D" parent="gun" unique_id=121573862]
+position = Vector2(96, 0)
+texture = ExtResource("4_f46kd")
+
+[node name="wind" type="AudioStreamPlayer" parent="." unique_id=196901685]
+stream = ExtResource("2_4vq5b")
+
+[node name="jump" type="AudioStreamPlayer" parent="." unique_id=1639578037]
+stream = ExtResource("14_r673r")
+volume_db = -16.0
+pitch_scale = 0.5
+
+[connection signal="body_entered" from="hitbox" to="hitbox" method="_on_body_entered"]

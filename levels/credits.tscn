@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://cftvadikxob5g"]
+
+[ext_resource type="PackedScene" uid="uid://blglo13unr67i" path="res://objects/fadeIn.tscn" id="1_vgiys"]
+[ext_resource type="Texture2D" uid="uid://bdnchie4xplqm" path="res://sprites/background.png" id="2_4l1mu"]
+[ext_resource type="FontFile" uid="uid://bsv3lsu6qu6oi" path="res://sprites/ui/mainframe/mainframe-spore.ttf" id="4_3xga6"]
+[ext_resource type="Script" uid="uid://c3q40r7n3wn3b" path="res://scripts/sceneButton.gd" id="8_57dme"]
+[ext_resource type="FontFile" uid="uid://bea3xmayec5my" path="res://sprites/ui/tokyo_matcha/Tokyo Matcha.ttf" id="8_tupq3"]
+[ext_resource type="Texture2D" uid="uid://dbk538bufsfvl" path="res://sprites/ui/button2.png" id="10_pephs"]
+[ext_resource type="Texture2D" uid="uid://1v4ov15xthn0" path="res://sprites/ui/button2-press.png" id="11_e8avk"]
+[ext_resource type="Texture2D" uid="uid://clhi14n0x20jx" path="res://sprites/ui/button2-hover.png" id="12_ygqa1"]
+
+[sub_resource type="Theme" id="Theme_sdtv8"]
+default_font = ExtResource("4_3xga6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eho3l"]
+texture = ExtResource("10_pephs")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ggep2"]
+texture = ExtResource("11_e8avk")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pr3u7"]
+texture = ExtResource("12_ygqa1")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[node name="Title" type="Control" unique_id=1894196183]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FadeIn" parent="." unique_id=1322194414 instance=ExtResource("1_vgiys")]
+speed = 1.0
+
+[node name="background" type="TextureRect" parent="." unique_id=487565155]
+z_index = -11
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 2880.0
+offset_bottom = 1620.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_4l1mu")
+
+[node name="return" type="Button" parent="." unique_id=1216026052]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 34.0
+offset_right = 820.0
+offset_bottom = 464.0
+scale = Vector2(0.5, 0.5)
+theme = SubResource("Theme_sdtv8")
+theme_override_font_sizes/font_size = 154
+theme_override_styles/normal = SubResource("StyleBoxTexture_eho3l")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ggep2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pr3u7")
+text = "Return"
+script = ExtResource("8_57dme")
+goto = "res://levels/title.tscn"
+
+[node name="board" type="ColorRect" parent="." unique_id=17067498]
+z_index = -4
+layout_mode = 0
+offset_left = 60.0
+offset_top = 303.0
+offset_right = 1409.0
+offset_bottom = 1003.0
+color = Color(0.18999997, 0.16, 0.25, 0.4392157)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="board" unique_id=756253603]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 28.0
+offset_right = 2491.0
+offset_bottom = 1205.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = 70
+
+[node name="a game by" type="Label" parent="board/VBoxContainer" unique_id=18750824]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17254902, 0.2509804, 0.42352942, 1)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.15686275, 0.28627452, 1)
+theme_override_constants/outline_size = 64
+theme_override_font_sizes/font_size = 256
+text = "A game by Cemis  :)"
+
+[node name="Music" type="Label" parent="board/VBoxContainer" unique_id=662907500]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.70980394, 0.38431373, 0.27450982, 1)
+theme_override_colors/font_outline_color = Color(0.45882353, 0.16862746, 0.22352941, 1)
+theme_override_constants/outline_size = 64
+theme_override_font_sizes/font_size = 196
+text = "Music:"
+
+[node name="skyManeuvers" type="LinkButton" parent="board/VBoxContainer" unique_id=474950303]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(128, 0)
+theme_override_colors/font_color = Color(0.9098039, 0.72156864, 0.28235295, 1)
+theme_override_colors/font_focus_color = Color(0.93333334, 0.7529412, 0.49019608, 1)
+theme_override_colors/font_pressed_color = Color(0.7157097, 0.4644822, 0.28254482, 1)
+theme_override_colors/font_outline_color = Color(0.6683588, 0.337934, 0.32363027, 1)
+theme_override_constants/outline_size = 48
+theme_override_font_sizes/font_size = 128
+text = "Sky Maneuvers - Waterflame"
+uri = "https://www.newgrounds.com/audio/listen/583836"
+
+[node name="flamesOfTheSea" type="LinkButton" parent="board/VBoxContainer" unique_id=527745995]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(128, 0)
+theme_override_colors/font_color = Color(0.9098039, 0.72156864, 0.28235295, 1)
+theme_override_colors/font_focus_color = Color(0.93333334, 0.7529412, 0.49019608, 1)
+theme_override_colors/font_pressed_color = Color(0.7157097, 0.4644822, 0.28254482, 1)
+theme_override_colors/font_outline_color = Color(0.6683588, 0.337934, 0.32363027, 1)
+theme_override_constants/outline_size = 48
+theme_override_font_sizes/font_size = 128
+text = "Flames of the Sea - Waterflame"
+uri = "www.newgrounds.com/audio/listen/1373777"
+
+[node name="board2" type="ColorRect" parent="." unique_id=686657759]
+z_index = -4
+layout_mode = 0
+offset_left = 1457.0
+offset_top = 399.0
+offset_right = 1882.0
+offset_bottom = 907.0
+color = Color(0.18999997, 0.16, 0.25, 0.4392157)
+
+[node name="a game by" type="Label" parent="board2" unique_id=1585186507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(13.165, 0)
+theme_override_colors/font_color = Color(0.72097087, 0.23151729, 0.53359497, 1)
+theme_override_colors/font_outline_color = Color(0.1680183, 0, 0, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("8_tupq3")
+theme_override_font_sizes/font_size = 64
+text = "Made in 8 
+days for 
+MFG's
+gambler's 
+jam!"
+horizontal_alignment = 1
+vertical_alignment = 1

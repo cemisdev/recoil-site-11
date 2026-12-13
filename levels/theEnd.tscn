@@ -1,0 +1,291 @@
+[gd_scene format=3 uid="uid://dhmocbn641myk"]
+
+[ext_resource type="AudioStream" uid="uid://cm8gu4pa5x3a6" path="res://sfx/seriousDrum.wav" id="2_jr5n4"]
+[ext_resource type="FontFile" uid="uid://ckdpn67noaqj7" path="res://sprites/ui/tokyo_matcha/Tokyo Matcha.otf" id="2_ympjo"]
+[ext_resource type="FontFile" uid="uid://bsv3lsu6qu6oi" path="res://sprites/ui/mainframe/mainframe-spore.ttf" id="3_urq0e"]
+[ext_resource type="StyleBox" uid="uid://drmeyjkru3eed" path="res://sprites/ui/butonStyleBox.tres" id="5_02req"]
+[ext_resource type="Texture2D" uid="uid://cji2hw7p1dcgx" path="res://sprites/ui/button1-press.png" id="6_uexch"]
+[ext_resource type="Texture2D" uid="uid://cmaeqglyp73e2" path="res://sprites/ui/button1-hover.png" id="7_myjt5"]
+[ext_resource type="Script" uid="uid://c3q40r7n3wn3b" path="res://scripts/sceneButton.gd" id="7_uexch"]
+[ext_resource type="AudioStream" uid="uid://b0bmovn1dvoua" path="res://music/waterflame-skyManeuvers.mp3" id="12_38hyi"]
+
+[sub_resource type="GDScript" id="GDScript_obx4k"]
+resource_name = "theEnd"
+script/source = "extends Control
+@export var volume = -80.0
+
+@onready var time : Label = $board/VBoxContainer/time
+@onready var deaths : Label = $board/VBoxContainer/deaths
+func _ready() -> void:
+	gameState.leversFlipped = 0
+	var altFadeIn = $altFadeIn
+	altFadeIn.visible = true
+
+	var finalTime : Label = stopwatch.get_node(\"control/label\")
+	time.text = finalTime.text
+	deaths.text = \"deaths: \" + var_to_str(gameState.deaths)
+	
+	await get_tree().process_frame
+	MusicPlayer.seek(18.0)
+func _process(delta: float) -> void:
+	MusicPlayer.volume_db = volume
+"
+
+[sub_resource type="Theme" id="Theme_vgiys"]
+default_font = ExtResource("3_urq0e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qovr3"]
+texture = ExtResource("6_uexch")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tmshm"]
+texture = ExtResource("7_myjt5")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="Animation" id="Animation_tmshm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="Animation" id="Animation_eho3l"]
+resource_name = "scale"
+length = 0.45
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.43, 0.43), Vector2(0.4, 0.4), Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ggep2"]
+_data = {
+&"RESET": SubResource("Animation_tmshm"),
+&"scale": SubResource("Animation_eho3l")
+}
+
+[sub_resource type="Animation" id="Animation_jr5n4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-6.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("altFadeIn:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.08753799, 0.07987894, 0.105409086, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_obx4k"]
+resource_name = "intro"
+length = 12.0
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-80.0, -80.0, -40.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("altFadeIn:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10.5, 11),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.08753799, 0.07987894, 0.105409086, 1), Color(0.08753799, 0.07987894, 0.105409086, 1), Color(0.086104214, 0.07846785, 0.106126174, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jr5n4"]
+_data = {
+&"RESET": SubResource("Animation_jr5n4"),
+&"intro": SubResource("Animation_obx4k")
+}
+
+[node name="theEnd" type="Control" unique_id=1894196183]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_obx4k")
+volume = -6.0
+
+[node name="altFadeIn" type="ColorRect" parent="." unique_id=420950003]
+visible = false
+z_index = 9
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08753799, 0.07987894, 0.105409086, 1)
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=822958567]
+stream = ExtResource("12_38hyi")
+volume_db = -80.0
+parameters/looping = true
+
+[node name="seriousDrum" type="AudioStreamPlayer" parent="." unique_id=1557820921]
+stream = ExtResource("2_jr5n4")
+autoplay = true
+
+[node name="background" type="ColorRect" parent="." unique_id=564259983]
+z_index = -57
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08753799, 0.07987894, 0.105409086, 1)
+
+[node name="continue" type="Button" parent="." unique_id=1232971047]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -512.0
+offset_top = -359.21503
+offset_right = 512.0
+offset_bottom = 70.785034
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.4, 0.4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = SubResource("Theme_vgiys")
+theme_override_font_sizes/font_size = 154
+theme_override_styles/normal = ExtResource("5_02req")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qovr3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tmshm")
+text = "continue"
+script = ExtResource("7_uexch")
+goto = "res://levels/credits.tscn"
+
+[node name="title" type="Label" parent="." unique_id=606276732]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -2019.84
+offset_top = -155.535
+offset_right = 2026.1602
+offset_bottom = 484.46494
+grow_horizontal = 2
+scale = Vector2(0.4, 0.4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.65257514, 0.9595767, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2811647, 0.59095484, 0.76306057, 1)
+theme_override_constants/outline_size = 128
+theme_override_fonts/font = ExtResource("2_ympjo")
+theme_override_font_sizes/font_size = 384
+text = "Congratulations!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="loop" type="AnimationPlayer" parent="title" unique_id=1803415761]
+libraries/ = SubResource("AnimationLibrary_ggep2")
+autoplay = &"scale"
+
+[node name="cutscene" type="AnimationPlayer" parent="." unique_id=1303414242]
+libraries/ = SubResource("AnimationLibrary_jr5n4")
+autoplay = &"intro"
+
+[node name="board" type="ColorRect" parent="." unique_id=1836379879]
+z_index = -4
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -674.5
+offset_top = -256.0
+offset_right = 674.5
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18999997, 0.16, 0.25, 0.4392157)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="board" unique_id=1485612467]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 28.0
+offset_right = 2491.0
+offset_bottom = 940.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = 70
+alignment = 1
+
+[node name="time" type="Label" parent="board/VBoxContainer" unique_id=471046619]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.70980394, 0.38431373, 0.27450982, 1)
+theme_override_colors/font_outline_color = Color(0.45882353, 0.16862746, 0.22352941, 1)
+theme_override_constants/outline_size = 64
+theme_override_fonts/font = ExtResource("3_urq0e")
+theme_override_font_sizes/font_size = 196
+text = "Time: 100"
+horizontal_alignment = 1
+
+[node name="deaths" type="Label" parent="board/VBoxContainer" unique_id=926906155]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.70980394, 0.38431373, 0.27450982, 1)
+theme_override_colors/font_outline_color = Color(0.45882353, 0.16862746, 0.22352941, 1)
+theme_override_constants/outline_size = 64
+theme_override_fonts/font = ExtResource("3_urq0e")
+theme_override_font_sizes/font_size = 196
+text = "Deaths: 100"
+horizontal_alignment = 1

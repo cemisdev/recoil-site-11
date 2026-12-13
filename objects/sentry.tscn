@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://bj0bj0k6xa7ld"]
+
+[ext_resource type="Texture2D" uid="uid://o860xkv5prkb" path="res://sprites/sentry.png" id="1_60hbs"]
+[ext_resource type="AudioStream" uid="uid://bfiwnt8ibithv" path="res://sfx/sentryAlert.wav" id="1_xu2cm"]
+[ext_resource type="Texture2D" uid="uid://dp1hk1ddpsgvd" path="res://sprites/sentryEye.png" id="2_1dloa"]
+
+[sub_resource type="GDScript" id="GDScript_yalsb"]
+resource_name = "sentry"
+script/source = "extends StaticBody2D
+@onready var player = PlayerScript.player 
+
+@onready var eye : Node2D = $sentryEye
+@onready var eyeSprite : Node2D = $sentryEye/sprite
+@onready var animation : AnimationPlayer = $animation
+@onready var alert : AudioStreamPlayer2D = $alert
+@onready var bulletScene : PackedScene = preload(\"res://objects/evilBullet.tscn\")
+
+var cooldown = Buffer.new(self,1.0)
+@export var sightline = 1800.0
+var sleeping = false
+
+func _process(delta: float) -> void:
+	if !player: return
+	var distanceToPlayer = global_position.distance_to(PlayerScript.player.global_position)
+	if distanceToPlayer > sightline:
+		if sleeping: return
+		sleeping = true
+		animation.play(\"sleep\")
+	else:
+		eye.look_at(player.global_position)
+		if animation.current_animation == \"wakeUp\" and animation.is_playing():
+			return
+		if sleeping:
+			sleeping = false
+			alert.play()
+			animation.play(\"wakeUp\")
+			return
+		trackAndShoot()
+func trackAndShoot() -> void:
+	if !cooldown.active():
+		var bullet : Node2D = bulletScene.instantiate()
+		get_tree().root.add_child(bullet)
+		bullet.global_position = eyeSprite.global_position
+		bullet.rotation = eye.rotation
+		
+		cooldown.buffer()
+	
+"
+
+[sub_resource type="Animation" id="Animation_7s0f3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(48, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.5, 1.5)]
+}
+
+[sub_resource type="Animation" id="Animation_xu2cm"]
+resource_name = "shoot"
+length = 0.5
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wacgr"]
+resource_name = "sleep"
+length = 0.5
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(48, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_c7r44"]
+resource_name = "wakeUp"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(48, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s4lkk"]
+_data = {
+&"RESET": SubResource("Animation_7s0f3"),
+&"shoot": SubResource("Animation_xu2cm"),
+&"sleep": SubResource("Animation_wacgr"),
+&"wakeUp": SubResource("Animation_c7r44")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxgbv"]
+size = Vector2(256, 256)
+
+[node name="sentry" type="StaticBody2D" unique_id=2023321289]
+script = SubResource("GDScript_yalsb")
+
+[node name="animation" type="AnimationPlayer" parent="." unique_id=1493268623]
+root_node = NodePath("../sentryEye")
+libraries/ = SubResource("AnimationLibrary_s4lkk")
+
+[node name="alert" type="AudioStreamPlayer2D" parent="." unique_id=172167665]
+stream = ExtResource("1_xu2cm")
+
+[node name="collider" type="CollisionShape2D" parent="." unique_id=1508197064]
+position = Vector2(128, 128)
+shape = SubResource("RectangleShape2D_wxgbv")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1648582577]
+texture = ExtResource("1_60hbs")
+centered = false
+
+[node name="sentryEye" type="Node2D" parent="." unique_id=142849707]
+position = Vector2(128, 128)
+
+[node name="sprite" type="Sprite2D" parent="sentryEye" unique_id=344798175]
+position = Vector2(48, 0)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_1dloa")

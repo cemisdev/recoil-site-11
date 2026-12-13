@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://dt4uhe5pl0y8r"]
+
+[ext_resource type="Texture2D" uid="uid://bdnchie4xplqm" path="res://sprites/background.png" id="1_525av"]
+[ext_resource type="PackedScene" uid="uid://blglo13unr67i" path="res://objects/fadeIn.tscn" id="1_eho3l"]
+[ext_resource type="Texture2D" uid="uid://cc6ew3s6xtld6" path="res://sprites/ui/title.png" id="2_k5sll"]
+[ext_resource type="FontFile" uid="uid://bsv3lsu6qu6oi" path="res://sprites/ui/mainframe/mainframe-spore.ttf" id="3_wdato"]
+[ext_resource type="StyleBox" uid="uid://drmeyjkru3eed" path="res://sprites/ui/butonStyleBox.tres" id="4_kevmy"]
+[ext_resource type="Texture2D" uid="uid://1v4ov15xthn0" path="res://sprites/ui/button2-press.png" id="5_7gau0"]
+[ext_resource type="Texture2D" uid="uid://cji2hw7p1dcgx" path="res://sprites/ui/button1-press.png" id="5_7tqo7"]
+[ext_resource type="Texture2D" uid="uid://clhi14n0x20jx" path="res://sprites/ui/button2-hover.png" id="6_7tqo7"]
+[ext_resource type="Texture2D" uid="uid://cmaeqglyp73e2" path="res://sprites/ui/button1-hover.png" id="6_l43rt"]
+[ext_resource type="Texture2D" uid="uid://dbk538bufsfvl" path="res://sprites/ui/button2.png" id="7_l43rt"]
+[ext_resource type="Script" uid="uid://c3q40r7n3wn3b" path="res://scripts/sceneButton.gd" id="7_qovr3"]
+[ext_resource type="AudioStream" uid="uid://b0bmovn1dvoua" path="res://music/waterflame-skyManeuvers.mp3" id="14_ggep2"]
+
+[sub_resource type="Animation" id="Animation_tmshm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="Animation" id="Animation_eho3l"]
+resource_name = "scale"
+length = 0.45
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.43, 0.43), Vector2(0.4, 0.4), Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ggep2"]
+_data = {
+&"RESET": SubResource("Animation_tmshm"),
+&"scale": SubResource("Animation_eho3l")
+}
+
+[sub_resource type="Theme" id="Theme_vgiys"]
+default_font = ExtResource("3_wdato")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qovr3"]
+texture = ExtResource("5_7tqo7")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tmshm"]
+texture = ExtResource("6_l43rt")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4l1mu"]
+texture = ExtResource("7_l43rt")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mbsel"]
+texture = ExtResource("5_7gau0")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3xga6"]
+texture = ExtResource("6_7tqo7")
+texture_margin_left = 128.0
+texture_margin_top = 128.0
+texture_margin_right = 128.0
+texture_margin_bottom = 128.0
+region_rect = Rect2(0, 0, 1024, 1024)
+
+[node name="Title" type="Control" unique_id=1894196183]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FadeIn" parent="." unique_id=1322194414 instance=ExtResource("1_eho3l")]
+speed = 1.0
+
+[node name="background" type="TextureRect" parent="." unique_id=487565155]
+z_index = -11
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 2880.0
+offset_bottom = 1620.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_525av")
+
+[node name="title" type="TextureRect" parent="." unique_id=1265715096]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1452.0
+offset_top = 32.999966
+offset_right = 588.00024
+offset_bottom = 1019.99994
+grow_horizontal = 2
+scale = Vector2(0.4, 0.4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_k5sll")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="title" unique_id=1803415761]
+libraries/ = SubResource("AnimationLibrary_ggep2")
+autoplay = &"scale"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=756253603]
+layout_mode = 0
+offset_left = 1119.0
+offset_top = 312.0
+offset_right = 2497.0
+offset_bottom = 1242.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = 70
+
+[node name="play" type="Button" parent="VBoxContainer" unique_id=1232971047]
+layout_mode = 2
+theme = SubResource("Theme_vgiys")
+theme_override_font_sizes/font_size = 154
+theme_override_styles/normal = ExtResource("4_kevmy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qovr3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tmshm")
+text = "play"
+script = ExtResource("7_qovr3")
+goto = "res://levels/prelude.tscn"
+
+[node name="credits" type="Button" parent="VBoxContainer" unique_id=1216026052]
+layout_mode = 2
+theme = SubResource("Theme_vgiys")
+theme_override_font_sizes/font_size = 154
+theme_override_styles/normal = SubResource("StyleBoxTexture_4l1mu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mbsel")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3xga6")
+text = "Credits"
+script = ExtResource("7_qovr3")
+goto = "res://levels/credits.tscn"
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=822958567]
+stream = ExtResource("14_ggep2")
+volume_db = -6.0

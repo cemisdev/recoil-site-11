@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://qhv8ji2ssa55"]
+
+[ext_resource type="Script" uid="uid://vn428mkjpeny" path="res://scripts/roundBug.gd" id="1_dwmtf"]
+[ext_resource type="Texture2D" uid="uid://dndymuma0uqx" path="res://sprites/roundBugWalk.png" id="1_syiil"]
+[ext_resource type="AudioStream" uid="uid://by55f68d1ji6p" path="res://sfx/explosionShort.wav" id="3_53222"]
+[ext_resource type="Texture2D" uid="uid://cqoavoeaumy48" path="res://sprites/particles/p-circle.png" id="4_0xibp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sdtv8"]
+radius = 59.0
+height = 150.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwmtf"]
+atlas = ExtResource("1_syiil")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53222"]
+atlas = ExtResource("1_syiil")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xibp"]
+atlas = ExtResource("1_syiil")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wxgbv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwmtf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53222")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xibp")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_pup4b"]
+colors = PackedColorArray(0.9372549, 0.75686276, 0.37254903, 1, 0.84705883, 0.5568628, 0.30980393, 1)
+
+[node name="roundBug" type="CharacterBody2D" unique_id=52989743]
+collision_layer = 16
+collision_mask = 3
+safe_margin = 1.0
+script = ExtResource("1_dwmtf")
+
+[node name="collider" type="CollisionShape2D" parent="." unique_id=1012622321]
+position = Vector2(0, -75)
+shape = SubResource("CapsuleShape2D_sdtv8")
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=412837992]
+sprite_frames = SubResource("SpriteFrames_wxgbv")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.3492403
+offset = Vector2(0, -128)
+
+[node name="explosion" type="AudioStreamPlayer2D" parent="." unique_id=550879865]
+stream = ExtResource("3_53222")
+
+[node name="deathParticle" type="CPUParticles2D" parent="." unique_id=296270769]
+z_index = 10
+position = Vector2(0, -72)
+emitting = false
+amount = 18
+texture = ExtResource("4_0xibp")
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 1792)
+initial_velocity_min = 400.0
+initial_velocity_max = 800.0
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+linear_accel_min = 5.3
+linear_accel_max = 5.3
+scale_amount_min = 0.3
+scale_amount_max = 0.6
+color_initial_ramp = SubResource("Gradient_pup4b")

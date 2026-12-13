@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cr7p2163c1oe4"]
+
+[ext_resource type="Script" uid="uid://cqo00ifpt5uk6" path="res://scripts/bulletScript.gd" id="1_xbcx7"]
+[ext_resource type="Texture2D" uid="uid://kf0cdomk3r3o" path="res://sprites/bullet.png" id="2_3ndsa"]
+[ext_resource type="Texture2D" uid="uid://bytkaa4edpy2b" path="res://sprites/particles/p-triangle.png" id="2_xbcx7"]
+[ext_resource type="AudioStream" uid="uid://bu7ok8x0r0gdt" path="res://sfx/shoot.wav" id="4_ucnj8"]
+[ext_resource type="AudioStream" uid="uid://bw41ujvfx11dv" path="res://sfx/impact.wav" id="5_rsjgb"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7s0f3"]
+radius = 26.0
+height = 68.0
+
+[sub_resource type="Gradient" id="Gradient_3ndsa"]
+offsets = PackedFloat32Array(0.52955663, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_xox1m"]
+offsets = PackedFloat32Array(0.15517241, 1)
+colors = PackedColorArray(0.947203, 0.83252805, 0.5882205, 1, 0.8630236, 0.6371765, 0.39518738, 1)
+
+[node name="bullet" type="Area2D" unique_id=175969682]
+physics_interpolation_mode = 2
+collision_mask = 17
+script = ExtResource("1_xbcx7")
+
+[node name="collider" type="CollisionShape2D" parent="." unique_id=1303296935]
+position = Vector2(-1, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_7s0f3")
+
+[node name="Bullet" type="Sprite2D" parent="." unique_id=281348399]
+texture = ExtResource("2_3ndsa")
+
+[node name="particles" type="CPUParticles2D" parent="." unique_id=2005058130]
+rotation = 3.1415927
+emitting = false
+amount = 12
+texture = ExtResource("2_xbcx7")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1200.0
+initial_velocity_max = 1600.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+linear_accel_min = -4000.0
+linear_accel_max = -3000.0
+scale_amount_min = 0.1
+scale_amount_max = 0.3
+color_ramp = SubResource("Gradient_3ndsa")
+color_initial_ramp = SubResource("Gradient_xox1m")
+anim_speed_min = 500.0
+anim_speed_max = 700.0
+
+[node name="shoot" type="AudioStreamPlayer2D" parent="." unique_id=1865546677]
+stream = ExtResource("4_ucnj8")
+
+[node name="impact" type="AudioStreamPlayer2D" parent="." unique_id=1440081146]
+stream = ExtResource("5_rsjgb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

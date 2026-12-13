@@ -1,0 +1,15 @@
+Button
+Label
+ColorRect
+AudioStreamPlayer
+AudioStreamPlayer2D
+CPUParticles2D
+Node2D
+HSeparator
+AnimationPlayer
+Sprite2D
+CanvasLayer
+Control
+AnimationTree
+TextureRect
+TextureProgressBar
